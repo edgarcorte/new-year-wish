@@ -33,11 +33,27 @@
     <!-- Soft dark sky scrim for razor-sharp readability during the Grand Wish reveal -->
     <div id="skyScrim" class="sky-scrim" aria-hidden="true"></div>
 
-    <!-- Story Captions & Countdown -->
+    <!-- Story Captions & 2D Animated Midnight Clock Countdown -->
     <section id="storyLayer" aria-live="polite">
       <p id="beatLine" class="beat-line"></p>
-      <div id="countdownNum" class="countdown-num"></div>
+      <p id="beatSub" class="beat-sub"></p>
+      <div id="clockWrap" class="clock-wrap" aria-hidden="true">
+        <svg viewBox="0 0 180 180" class="clock-svg">
+          <defs>
+            <linearGradient id="clkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="50%" stop-color="#ffd46a" />
+              <stop offset="100%" stop-color="#ff8c52" />
+            </linearGradient>
+          </defs>
+          <circle cx="90" cy="90" r="74" fill="rgba(4, 10, 28, 0.55)" stroke="rgba(255, 224, 150, 0.25)" stroke-width="2" />
+          <circle id="clockArc" cx="90" cy="90" r="74" fill="none" stroke="url(#clkGold)" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" transform="rotate(-90 90 90)" />
+        </svg>
+        <div id="countdownNum" class="countdown-num"></div>
+      </div>
       <div id="yearFlip" class="year-flip" aria-hidden="true">
+        <div class="sunburst"></div>
         <span id="yearOld" class="year-digit year-old">2026</span>
         <span id="yearNew" class="year-digit year-new">2027</span>
       </div>
