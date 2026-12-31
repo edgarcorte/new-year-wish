@@ -1,7 +1,14 @@
 (function () {
   const { decodeWish, SENDER_NAME } = window.WishCodec;
 
-  // ==================== URL Token Resolution ====================
+  // ==================== URL Token Resolution & Base Path ====================
+  // Capture site root BEFORE history.replaceState rewrites the URL to /w/<token>!
+  const SITE_ROOT = window.location.href
+    .split("#")[0]
+    .split("?")[0]
+    .replace(/\/w\/[A-Za-z0-9_-]+\/?$/, "/")
+    .replace(/\/index\.html$/, "/");
+
   function resolveToken() {
     const url = new URL(window.location.href);
     const qToken = url.searchParams.get("w");
@@ -24,7 +31,7 @@
   class AudioEngine {
     constructor() {
       this.muted = false;
-      this.el = new Audio("./media/newyear.mp3");
+      this.el = new Audio(SITE_ROOT + "media/newyear.mp3");
       this.el.loop = true;
       this.el.preload = "auto";
       this.el.volume = 0.76;
