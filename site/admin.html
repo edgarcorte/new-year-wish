@@ -160,8 +160,7 @@
 
     function buildUrl(token) {
       const b = baseInput.value.trim().replace(/\/+$/, "");
-      const isLocal = b.startsWith("file:") || b.includes("localhost") || b.includes("127.0.0.1");
-      return isLocal ? `${b}/?w=${token}` : `${b}/w/${token}`;
+      return `${b}/?w=${token}`;
     }
 
     function waHref(name, link) {

@@ -24,7 +24,7 @@ for (const raw of entries) {
   const tok = encodeWish(name, msg, photo);
   const dec = decodeWish(tok);
   console.log(
-    `${(dec.name || "—").padEnd(18)} -> ${BASE}/w/${tok}` +
+    `${(dec.name || "—").padEnd(18)} -> ${BASE}/?w=${tok}` +
     `${dec.message ? `  ("${dec.message}")` : ""}` +
     `${dec.photo ? `  [photo: ${dec.photo}.jpg]` : ""}`
   );
