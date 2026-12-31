@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Anto's New Year 2027 Link Studio ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050b1f;
+      --card: rgba(11, 24, 58, 0.84);
+      --border: rgba(255, 220, 140, 0.28);
+      --gold: #ffd56b;
+      --gold-dark: #e6952c;
+      --text: #f5f3ff;
+      --muted: #b6c2e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #142c66 0%, var(--bg) 72%);
+      color: var(--text);
+      font-family: "Poppins", system-ui, sans-serif;
+      padding: 2rem 1rem 4rem;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.65rem; margin: 0 0 0.3rem; color: var(--gold); }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.6rem; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .cnt { color: var(--muted); font-weight: 400; text-transform: none; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(4, 10, 28, 0.75);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--gold); }
+    .sp { height: 0.95rem; }
+    .row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; align-items: center; }
+    .out-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: rgba(3, 8, 22, 0.88);
+      border: 1px dashed rgba(255, 213, 107, 0.4);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #fff6cf;
+      word-break: break-all;
+    }
+    button, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, #fff5c8, var(--gold), var(--gold-dark)); color: #1b1002; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.1); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-wa { background: #22c55e; color: #041d0d; }
+    .preview-note { font-size: 0.82rem; color: var(--muted); margin-top: 0.85rem; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; }
+    th { color: var(--gold); font-size: 0.76rem; text-transform: uppercase; }
+    .code-cell { font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; color: #dbe4ff; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎆 Anto's New Year 2027 Link Studio</h1>
+    <p class="sub">Private generator for checksum-protected links with an optional personal note. Sender is locked to <strong>Anto</strong>.</p>
+
+    <div class="panel">
+      <label for="baseUrl"><span>Site Base URL</span></label>
+      <input id="baseUrl" type="text" />
+      <div class="sp"></div>
+
+      <label for="singleName"><span>Recipient Name</span><span class="cnt">max 40</span></label>
+      <input id="singleName" type="text" maxlength="40" placeholder="e.g. Toney, Anna, Akhil & family" autofocus />
+      <div class="sp"></div>
+
+      <label for="singleMsg"><span>Personal Message (Optional)</span><span id="msgCount" class="cnt">0 / 140</span></label>
+      <textarea id="singleMsg" rows="2" maxlength="140" placeholder="e.g. Thanks for being part of 2026 — wishing you health & laughter in 2027!"></textarea>
+
+      <div class="row">
+        <div id="singleOut" class="out-box">Enter a recipient name above…</div>
+        <button id="copySingle" class="btn-gold" type="button">Copy Link</button>
+        <a id="openSingle" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Preview ↗</a>
+        <a id="waSingle" class="btn btn-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p id="cardPreview" class="preview-note"></p>
+    </div>
+
+    <div class="panel">
+      <label for="batchInput"><span>Batch Generator (Name | Optional message — one per line)</span></label>
+      <textarea id="batchInput" rows="5" placeholder="Toney | Thanks for all the laughs in 2026!&#10;Anna | Wishing you the brightest 2027 ahead.&#10;Rahul & Priya"></textarea>
+      <div class="row">
+        <button id="genBatchBtn" class="btn-gold" type="button">Generate All</button>
+        <button id="csvBtn" class="btn-ghost" type="button">Download CSV</button>
+      </div>
+      <div id="batchTableWrap"></div>
+    </div>
+  </div>
+
+  <script src="./codec.js"></script>
+  <script>
+    const { encodeWish, decodeWish, sanitizeName, sanitizeMessage, MAX_MSG_LEN, SENDER_NAME } = window.WishCodec;
+
+    const baseInput = document.getElementById("baseUrl");
+    const defaultBase = window.location.origin + window.location.pathname.replace(/\/admin\.html$/, "");
+    baseInput.value = (window.location.protocol === "file:" || defaultBase.includes("localhost") || defaultBase.includes("127.0.0.1"))
+      ? "https://edgarcorte.github.io/new-year-wish"
+      : defaultBase;
+
+    const singleName = document.getElementById("singleName");
+    const singleMsg = document.getElementById("singleMsg");
+    const msgCount = document.getElementById("msgCount");
+    const singleOut = document.getElementById("singleOut");
+    const copySingle = document.getElementById("copySingle");
+    const openSingle = document.getElementById("openSingle");
+    const waSingle = document.getElementById("waSingle");
+    const cardPreview = document.getElementById("cardPreview");
+
+    function buildUrl(token) {
+      const b = baseInput.value.trim().replace(/\/+$/, "");
+      const isLocal = b.startsWith("file:") || b.includes("localhost") || b.includes("127.0.0.1");
+      return isLocal ? `${b}/?w=${token}` : `${b}/w/${token}`;
+    }
+
+    function waHref(name, link) {
+      const greeting = name ? `${name}, ` : "";
+      const msg = `${greeting}here’s a New Year 2027 wish for you ✨🎆\n${link}`;
+      return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function updateSingle() {
+      const cleanName = sanitizeName(singleName.value);
+      const cleanMsg = sanitizeMessage(singleMsg.value);
+      msgCount.textContent = `${singleMsg.value.length} / ${MAX_MSG_LEN}`;
+      if (!cleanName && !cleanMsg) {
+        singleOut.textContent = "Enter a recipient name above…";
+        cardPreview.textContent = "";
+        openSingle.href = "#";
+        waSingle.href = "#";
+        return;
+      }
+      const token = encodeWish(cleanName, cleanMsg);
+      const link = buildUrl(token);
+      const dec = decodeWish(token);
+      singleOut.textContent = link;
+      openSingle.href = link;
+      waSingle.href = waHref(cleanName, link);
+      cardPreview.textContent =
+        `Intro: "${dec.name ? dec.name + ", " : ""}${SENDER_NAME} sent you a New Year wish ✨"` +
+        (dec.message ? ` · Note: "${dec.message}"` : " · (No personal note)");
+    }
+
+    singleName.addEventListener("input", updateSingle);
+    singleMsg.addEventListener("input", updateSingle);
+    baseInput.addEventListener("input", updateSingle);
+
+    copySingle.addEventListener("click", async () => {
+      const tok = encodeWish(singleName.value, singleMsg.value);
+      if (!tok) return;
+      await navigator.clipboard.writeText(buildUrl(tok));
+      copySingle.textContent = "Copied! ✓";
+      setTimeout(() => { copySingle.textContent = "Copy Link"; }, 1400);
+    });
+
+    const batchInput = document.getElementById("batchInput");
+    const genBatchBtn = document.getElementById("genBatchBtn");
+    const csvBtn = document.getElementById("csvBtn");
+    const batchTableWrap = document.getElementById("batchTableWrap");
+    let lastRows = [];
+
+    function renderBatch() {
+      const lines = batchInput.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      lastRows = lines.map((line) => {
+        const [nRaw, ...mParts] = line.split("|");
+        const name = sanitizeName(nRaw);
+        const msg = sanitizeMessage(mParts.join("|"));
+        if (!name && !msg) return null;
+        const tok = encodeWish(name, msg);
+        return { name, msg, link: buildUrl(tok) };
+      }).filter(Boolean);
+
+      if (!lastRows.length) {
+        batchTableWrap.innerHTML = "";
+        return;
+      }
+      const tbl = document.createElement("table");
+      tbl.innerHTML = `<thead><tr><th>Recipient</th><th>Note</th><th>Unique Link</th><th>Actions</th></tr></thead>`;
+      const tb = document.createElement("tbody");
+      for (const r of lastRows) {
+        const tr = document.createElement("tr");
+        const tdN = document.createElement("td"); tdN.textContent = r.name || "—";
+        const tdM = document.createElement("td"); tdM.textContent = r.msg || "—";
+        const tdL = document.createElement("td"); tdL.className = "code-cell"; tdL.textContent = r.link;
+        const tdA = document.createElement("td");
+        const cp = document.createElement("button");
+        cp.className = "btn-ghost";
+        cp.style.cssText = "padding:0.35rem 0.7rem;font-size:0.75rem";
+        cp.textContent = "Copy";
+        cp.onclick = async () => {
+          await navigator.clipboard.writeText(r.link);
+          cp.textContent = "Copied ✓";
+          setTimeout(() => { cp.textContent = "Copy"; }, 1200);
+        };
+        const wa = document.createElement("a");
+        wa.className = "btn btn-wa";
+        wa.style.cssText = "padding:0.35rem 0.7rem;font-size:0.75rem;margin-left:0.35rem";
+        wa.href = waHref(r.name, r.link);
+        wa.target = "_blank";
+        wa.rel = "noopener";
+        wa.textContent = "WA";
+        tdA.append(cp, wa);
+        tr.append(tdN, tdM, tdL, tdA);
+        tb.appendChild(tr);
+      }
+      tbl.appendChild(tb);
+      batchTableWrap.innerHTML = "";
+      batchTableWrap.appendChild(tbl);
+    }
+
+    genBatchBtn.addEventListener("click", renderBatch);
+    csvBtn.addEventListener("click", () => {
+      renderBatch();
+      if (!lastRows.length) return;
+      const csv = ["Name,Message,Link", ...lastRows.map((r) =>
+        `"${r.name.replace(/"/g, '""')}","${r.msg.replace(/"/g, '""')}","${r.link}"`
+      )].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = "new_year_2027_links.csv";
+      a.click();
+    });
+  </script>
+</body>
+</html>

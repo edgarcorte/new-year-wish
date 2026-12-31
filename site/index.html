@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 · From Anto ✨</title>
+  <meta name="description" content="Open your Fort Kochi midnight New Year 2027 wish from Anto 🎆" />
+  <meta name="theme-color" content="#050b1f" />
+
+  <!-- Open Graph / WhatsApp / Telegram Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A New Year 2027 wish from Anto ✨🎆" />
+  <meta property="og:description" content="Tap to step into Fort Kochi midnight and light up 2027 🔊" />
+  <meta property="og:image" content="https://edgarcorte.github.io/new-year-wish/media/og_preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A New Year 2027 wish from Anto ✨🎆" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Manjari:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage">
+    <!-- Google Flow (Veo) seamless Fort Kochi Midnight loop plate (296 KB!) -->
+    <video id="bgPlate" class="bg-plate ready" src="./media/bg_plate_l.mp4" poster="./media/poster.jpg" playsinline webkit-playsinline muted loop autoplay preload="auto" aria-hidden="true"></video>
+
+    <!-- 60fps Layered Fort Kochi Midnight Canvas (sky, stars, moon, Cheena Vala net, Pappanji glow, boats, water reflections, fireworks) -->
+    <canvas id="sceneCanvas"></canvas>
+
+    <!-- Soft dark sky scrim for razor-sharp readability during the Grand Wish reveal -->
+    <div id="skyScrim" class="sky-scrim" aria-hidden="true"></div>
+
+    <!-- Story Captions & Countdown -->
+    <section id="storyLayer" aria-live="polite">
+      <p id="beatLine" class="beat-line"></p>
+      <div id="countdownNum" class="countdown-num"></div>
+      <div id="yearFlip" class="year-flip" aria-hidden="true">
+        <span id="yearOld" class="year-digit year-old">2026</span>
+        <span id="yearNew" class="year-digit year-new">2027</span>
+      </div>
+    </section>
+
+    <!-- Grand Wish Typography Overlay (always crisp vector/HTML, never overexposed!) -->
+    <section id="wishOverlay" aria-live="polite">
+      <p id="dearLine" class="wish-dear"></p>
+      <h1 id="mainWish" class="wish-title">
+        <span class="wish-title-top">Happy New Year</span>
+        <span class="wish-year-badge">2027</span>
+      </h1>
+      <div id="messageCard" class="message-card hidden">
+        <p id="messageText" class="message-text"></p>
+      </div>
+      <p id="fromLine" class="wish-from">— from Anto</p>
+      <p id="tapHint" class="tap-hint">Tap anywhere for fireworks ✨</p>
+    </section>
+  </main>
+
+  <!-- Tap-to-Open Intro Card (unlocks audio cleanly on iOS & Android) -->
+  <div id="introBackdrop">
+    <div class="intro-card" role="dialog" aria-labelledby="introHeading">
+      <div class="crest-wrap" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <defs>
+            <linearGradient id="nyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="50%" stop-color="#ffd56b" />
+              <stop offset="100%" stop-color="#ea8c38" />
+            </linearGradient>
+          </defs>
+          <path d="M32 6l4.6 15.4L52 26l-15.4 4.6L32 46l-4.6-15.4L12 26l15.4-4.6z" fill="url(#nyGold)" />
+          <circle cx="48" cy="14" r="3" fill="#fff6cf" opacity="0.9" />
+          <circle cx="17" cy="48" r="2.2" fill="#ff9e70" opacity="0.85" />
+          <circle cx="50" cy="46" r="1.8" fill="#ffd86b" opacity="0.8" />
+        </svg>
+      </div>
+      <div class="intro-badge">FORT KOCHI · MIDNIGHT 2027</div>
+      <h2 id="introHeading" class="intro-title">Anto sent you a New Year wish ✨</h2>
+      <p class="intro-sub">Turn your sound on <span aria-hidden="true">🔊</span></p>
+      <button id="openBtn" class="gold-btn" type="button">
+        <span>Open the wish ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal HUD -->
+  <button id="muteBtn" class="hud-btn" type="button" aria-label="Toggle sound">
+    <svg id="muteIcon" width="20" height="20" viewBox="0 0 24 24"></svg>
+  </button>
+
+  <button id="skipBtn" class="hud-btn" type="button">Skip to 2027 ›</button>
+
+  <div id="bottomActions">
+    <button id="replayBtn" class="hud-btn replay-pill" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"></polyline>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+      </svg>
+      <span>Replay</span>
+    </button>
+  </div>
+
+  <div id="songCredit" class="song-credit">♪ Fort Kochi Midnight · 2027</div>
+
+  <script src="./codec.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
