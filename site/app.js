@@ -29,8 +29,7 @@
   const personalBlock = document.getElementById("personalBlock");
   const wishRecipient = document.getElementById("wishRecipient");
   const wishMessage = document.getElementById("wishMessage");
-  const photoCard = document.getElementById("photoCard");
-  const wishPhoto = document.getElementById("wishPhoto");
+  const photoGallery = document.getElementById("photoGallery");
 
   let rafId = null;
   let started = false;
@@ -64,18 +63,37 @@
       wishMessage.textContent = "May 2027 bring bright mornings, warm laughter, and gentle new beginnings.";
     }
 
-    // Phase 2: Optional personal keepsake photograph
+    // Phase 2: Optional single or multi personal keepsake Polaroids
+    photoGallery.innerHTML = "";
+    photoGallery.classList.add("hidden");
+    photoGallery.classList.remove("multi");
+
     if (wish && wish.photo) {
-      const candidateUrl = new URL(`photos/${wish.photo}.jpg`, SITE_ROOT).href;
-      wishPhoto.onload = function () {
-        photoCard.classList.remove("hidden");
-      };
-      wishPhoto.onerror = function () {
-        photoCard.classList.add("hidden");
-      };
-      wishPhoto.src = candidateUrl;
-    } else {
-      photoCard.classList.add("hidden");
+      const slugs = wish.photo.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3);
+      let loadedCount = 0;
+      if (slugs.length > 1) photoGallery.classList.add("multi");
+
+      slugs.forEach(function (slug) {
+        const fig = document.createElement("figure");
+        fig.className = "photo-card";
+        const tape = document.createElement("span");
+        tape.className = "photo-tape";
+        tape.setAttribute("aria-hidden", "true");
+        const img = document.createElement("img");
+        img.alt = "Personal keepsake photo";
+        img.onload = function () {
+          loadedCount += 1;
+          photoGallery.classList.remove("hidden");
+          if (loadedCount > 1) photoGallery.classList.add("multi");
+        };
+        img.onerror = function () {
+          fig.remove();
+          if (!photoGallery.children.length) photoGallery.classList.add("hidden");
+        };
+        img.src = new URL(`photos/${slug}.jpg`, SITE_ROOT).href;
+        fig.append(tape, img);
+        photoGallery.appendChild(fig);
+      });
     }
   }
 

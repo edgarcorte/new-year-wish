@@ -8,7 +8,7 @@
   const SENDER_NAME = "Anto";
   const MAX_NAME_LEN = 40;
   const MAX_MSG_LEN = 140;
-  const MAX_PHOTO_LEN = 32;
+  const MAX_PHOTO_LEN = 80;
 
   function fnv24(str) {
     let h1 = 0x811c9dc5;
@@ -73,8 +73,13 @@
 
   function sanitizePhoto(raw) {
     if (!raw || typeof raw !== "string") return "";
-    const cleaned = raw.trim().replace(/\.(jpe?g|png|webp)$/i, "").replace(/[^a-zA-Z0-9_-]/g, "");
-    return cleaned.slice(0, MAX_PHOTO_LEN);
+    return raw
+      .split(",")
+      .map((s) => s.trim().replace(/\.(jpe?g|png|webp)$/i, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32))
+      .filter(Boolean)
+      .slice(0, 3)
+      .join(",")
+      .slice(0, MAX_PHOTO_LEN);
   }
 
   function encodeWish(rawName, rawMsg, rawPhoto) {
