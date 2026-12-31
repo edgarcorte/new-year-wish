@@ -1,12 +1,14 @@
 /**
  * Stateless tamper-protected codec for Anto's New Year 2027 Wish site.
  * Works everywhere: file:// double-click, http://localhost, GitHub Pages, and Node.js CLI.
+ * Supports { n: name, m: message, p: optionalPhotoSlug } (backward compatible with v1 { n, m } links).
  */
 (function (root) {
-  const SALT = "AntoNewYear2027::FortKochiMidnight::v1";
+  const SALT = "AntoNewYear2027::FortKochiMidnight::v1"; // Kept intact for v1 link backward compatibility
   const SENDER_NAME = "Anto";
   const MAX_NAME_LEN = 40;
   const MAX_MSG_LEN = 140;
+  const MAX_PHOTO_LEN = 32;
 
   function fnv24(str) {
     let h1 = 0x811c9dc5;
@@ -37,7 +39,7 @@
   }
 
   function fromBase64Url(token) {
-    if (!token || typeof token !== "string" || token.length < 6 || token.length > 480) return null;
+    if (!token || typeof token !== "string" || token.length < 6 || token.length > 560) return null;
     if (!/^[A-Za-z0-9_-]+$/.test(token)) return null;
     const b64 = token.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((token.length + 3) % 4);
     try {
@@ -69,11 +71,21 @@
     return sanitizeText(raw, MAX_MSG_LEN);
   }
 
-  function encodeWish(rawName, rawMsg) {
+  function sanitizePhoto(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    const cleaned = raw.trim().replace(/\.(jpe?g|png|webp)$/i, "").replace(/[^a-zA-Z0-9_-]/g, "");
+    return cleaned.slice(0, MAX_PHOTO_LEN);
+  }
+
+  function encodeWish(rawName, rawMsg, rawPhoto) {
     const n = sanitizeName(rawName || "");
     const m = sanitizeMessage(rawMsg || "");
-    if (!n && !m) return "";
-    const obj = m ? { n, m } : { n };
+    const p = sanitizePhoto(rawPhoto || "");
+    if (!n && !m && !p) return "";
+    const obj = {};
+    if (n) obj.n = n;
+    if (m) obj.m = m;
+    if (p) obj.p = p;
     const json = JSON.stringify(obj);
     const utf8 = new TextEncoder().encode(json);
     const [t0, t1, t2] = fnv24(SALT + "|" + json);
@@ -112,11 +124,24 @@
     if (!obj || typeof obj !== "object") return null;
     const name = sanitizeName(typeof obj.n === "string" ? obj.n : "");
     const message = sanitizeMessage(typeof obj.m === "string" ? obj.m : "");
-    if (!name && !message) return null;
-    return { name, message };
+    const photo = sanitizePhoto(typeof obj.p === "string" ? obj.p : "");
+    if (!name && !message && !photo) return null;
+    return { name, message, photo };
   }
 
-  const api = { SENDER_NAME, MAX_NAME_LEN, MAX_MSG_LEN, sanitizeName, sanitizeMessage, encodeWish, decodeWish };
+  const api = {
+    SENDER_NAME,
+    MAX_NAME_LEN,
+    MAX_MSG_LEN,
+    MAX_PHOTO_LEN,
+    sanitizeName,
+    sanitizeMessage,
+    sanitizePhoto,
+    encodeWish,
+    decodeWish,
+  };
   root.WishCodec = api;
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-})(typeof globalThis !== "undefined" ? globalThis : window);
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== "undefined" ? window : globalThis);

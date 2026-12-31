@@ -17,9 +17,15 @@ if (!entries.length) {
 }
 
 for (const raw of entries) {
-  const [name, ...msgParts] = raw.split("|");
-  const msg = msgParts.join("|");
-  const tok = encodeWish(name, msg);
+  const parts = raw.split("|");
+  const name = parts[0] || "";
+  const msg = parts[1] || "";
+  const photo = parts[2] || "";
+  const tok = encodeWish(name, msg, photo);
   const dec = decodeWish(tok);
-  console.log(`${(dec.name || "—").padEnd(18)} -> ${BASE}/w/${tok}${dec.message ? `  ("${dec.message}")` : ""}`);
+  console.log(
+    `${(dec.name || "—").padEnd(18)} -> ${BASE}/w/${tok}` +
+    `${dec.message ? `  ("${dec.message}")` : ""}` +
+    `${dec.photo ? `  [photo: ${dec.photo}.jpg]` : ""}`
+  );
 }

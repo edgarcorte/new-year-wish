@@ -113,6 +113,10 @@
 
       <label for="singleMsg"><span>Personal Message (Optional)</span><span id="msgCount" class="cnt">0 / 140</span></label>
       <textarea id="singleMsg" rows="2" maxlength="140" placeholder="e.g. Thanks for being part of 2026 — wishing you health & laughter in 2027!"></textarea>
+      <div class="sp"></div>
+
+      <label for="singlePhoto"><span>Personal Photo ID (Optional — Phase 2)</span><span class="cnt">max 32</span></label>
+      <input id="singlePhoto" type="text" maxlength="32" placeholder="e.g. maya-k8x2 (matches site/photos/maya-k8x2.jpg)" />
 
       <div class="row">
         <div id="singleOut" class="out-box">Enter a recipient name above…</div>
@@ -124,8 +128,8 @@
     </div>
 
     <div class="panel">
-      <label for="batchInput"><span>Batch Generator (Name | Optional message — one per line)</span></label>
-      <textarea id="batchInput" rows="5" placeholder="Toney | Thanks for all the laughs in 2026!&#10;Anna | Wishing you the brightest 2027 ahead.&#10;Rahul & Priya"></textarea>
+      <label for="batchInput"><span>Batch Generator (Name | Optional message | Optional photo ID — one per line)</span></label>
+      <textarea id="batchInput" rows="5" placeholder="Toney | Thanks for all the laughs in 2026! | toney-a9b2&#10;Anna | Wishing you the brightest 2027 ahead.&#10;Rahul & Priya"></textarea>
       <div class="row">
         <button id="genBatchBtn" class="btn-gold" type="button">Generate All</button>
         <button id="csvBtn" class="btn-ghost" type="button">Download CSV</button>
@@ -136,7 +140,7 @@
 
   <script src="./codec.js"></script>
   <script>
-    const { encodeWish, decodeWish, sanitizeName, sanitizeMessage, MAX_MSG_LEN, SENDER_NAME } = window.WishCodec;
+    const { encodeWish, decodeWish, sanitizeName, sanitizeMessage, sanitizePhoto, MAX_MSG_LEN, SENDER_NAME } = window.WishCodec;
 
     const baseInput = document.getElementById("baseUrl");
     const defaultBase = window.location.origin + window.location.pathname.replace(/\/admin\.html$/, "");
@@ -146,6 +150,7 @@
 
     const singleName = document.getElementById("singleName");
     const singleMsg = document.getElementById("singleMsg");
+    const singlePhoto = document.getElementById("singlePhoto");
     const msgCount = document.getElementById("msgCount");
     const singleOut = document.getElementById("singleOut");
     const copySingle = document.getElementById("copySingle");
@@ -168,15 +173,16 @@
     function updateSingle() {
       const cleanName = sanitizeName(singleName.value);
       const cleanMsg = sanitizeMessage(singleMsg.value);
+      const cleanPhoto = sanitizePhoto(singlePhoto.value);
       msgCount.textContent = `${singleMsg.value.length} / ${MAX_MSG_LEN}`;
-      if (!cleanName && !cleanMsg) {
+      if (!cleanName && !cleanMsg && !cleanPhoto) {
         singleOut.textContent = "Enter a recipient name above…";
         cardPreview.textContent = "";
         openSingle.href = "#";
         waSingle.href = "#";
         return;
       }
-      const token = encodeWish(cleanName, cleanMsg);
+      const token = encodeWish(cleanName, cleanMsg, cleanPhoto);
       const link = buildUrl(token);
       const dec = decodeWish(token);
       singleOut.textContent = link;
@@ -184,15 +190,17 @@
       waSingle.href = waHref(cleanName, link);
       cardPreview.textContent =
         `Intro: "${dec.name ? dec.name + ", " : ""}${SENDER_NAME} sent you a New Year wish ✨"` +
-        (dec.message ? ` · Note: "${dec.message}"` : " · (No personal note)");
+        (dec.message ? ` · Note: "${dec.message}"` : " · (No personal note)") +
+        (dec.photo ? ` · Photo: photos/${dec.photo}.jpg` : "");
     }
 
     singleName.addEventListener("input", updateSingle);
     singleMsg.addEventListener("input", updateSingle);
+    singlePhoto.addEventListener("input", updateSingle);
     baseInput.addEventListener("input", updateSingle);
 
     copySingle.addEventListener("click", async () => {
-      const tok = encodeWish(singleName.value, singleMsg.value);
+      const tok = encodeWish(singleName.value, singleMsg.value, singlePhoto.value);
       if (!tok) return;
       await navigator.clipboard.writeText(buildUrl(tok));
       copySingle.textContent = "Copied! ✓";
@@ -208,12 +216,13 @@
     function renderBatch() {
       const lines = batchInput.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       lastRows = lines.map((line) => {
-        const [nRaw, ...mParts] = line.split("|");
-        const name = sanitizeName(nRaw);
-        const msg = sanitizeMessage(mParts.join("|"));
-        if (!name && !msg) return null;
-        const tok = encodeWish(name, msg);
-        return { name, msg, link: buildUrl(tok) };
+        const parts = line.split("|");
+        const name = sanitizeName(parts[0] || "");
+        const msg = sanitizeMessage(parts[1] || "");
+        const photo = sanitizePhoto(parts[2] || "");
+        if (!name && !msg && !photo) return null;
+        const tok = encodeWish(name, msg, photo);
+        return { name, msg, photo, link: buildUrl(tok) };
       }).filter(Boolean);
 
       if (!lastRows.length) {
@@ -221,12 +230,13 @@
         return;
       }
       const tbl = document.createElement("table");
-      tbl.innerHTML = `<thead><tr><th>Recipient</th><th>Note</th><th>Unique Link</th><th>Actions</th></tr></thead>`;
+      tbl.innerHTML = `<thead><tr><th>Recipient</th><th>Note</th><th>Photo ID</th><th>Unique Link</th><th>Actions</th></tr></thead>`;
       const tb = document.createElement("tbody");
       for (const r of lastRows) {
         const tr = document.createElement("tr");
         const tdN = document.createElement("td"); tdN.textContent = r.name || "—";
         const tdM = document.createElement("td"); tdM.textContent = r.msg || "—";
+        const tdP = document.createElement("td"); tdP.textContent = r.photo || "—";
         const tdL = document.createElement("td"); tdL.className = "code-cell"; tdL.textContent = r.link;
         const tdA = document.createElement("td");
         const cp = document.createElement("button");
@@ -246,7 +256,7 @@
         wa.rel = "noopener";
         wa.textContent = "WA";
         tdA.append(cp, wa);
-        tr.append(tdN, tdM, tdL, tdA);
+        tr.append(tdN, tdM, tdP, tdL, tdA);
         tb.appendChild(tr);
       }
       tbl.appendChild(tb);
@@ -258,8 +268,8 @@
     csvBtn.addEventListener("click", () => {
       renderBatch();
       if (!lastRows.length) return;
-      const csv = ["Name,Message,Link", ...lastRows.map((r) =>
-        `"${r.name.replace(/"/g, '""')}","${r.msg.replace(/"/g, '""')}","${r.link}"`
+      const csv = ["Name,Message,PhotoID,Link", ...lastRows.map((r) =>
+        `"${r.name.replace(/"/g, '""')}","${r.msg.replace(/"/g, '""')}","${r.photo}","${r.link}"`
       )].join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
